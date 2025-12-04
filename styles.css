@@ -1,22 +1,51 @@
-/* html, body {
-    margin: 0;
-    padding: 0;
-  } */
-/* canvas {
-    display: block;
-  } */
-
-
-.max {
-    /* display: inline; */
-    position: absolute;
-    right: 290px;
-    bottom: 80px;
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Prevent scrollbars if canvas is slightly off */
+  display: flex;
+  flex-direction: column;
 }
 
-.min {
-    /* display: inline; */
-    position: absolute;
-    right: 180px;
-    bottom: 80px;
+#canvas-container {
+  background-color: #000;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+canvas {
+  display: block;
+}
+
+/* Custom styling for the navbar to make it stand out */
+.navbar {
+  z-index: 10;
+}
+
+.nav-link {
+  cursor: pointer;
+}
+
+/* Adjust P5 slider style */
+input[type=range] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: #aab2bd;
+  border-radius: 2px;
 }

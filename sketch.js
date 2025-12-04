@@ -5,40 +5,52 @@
 
 
 
-w = 10;
+let w = 10;
 let states = [];//this array is used to add color visuals
 let button, button1, button2, button3;
 let slider;
+let values = [];
 
 
 function setup() {
-    createCanvas(1600, 800);
-    slider = createSlider(3, 100, 5)    //(used to min or max the time)creates a slider with minValue of 3 and maxValue of 100 mid of 5
-    //creates a new array
-    values = new Array(floor(width / w))
-    for (let i = 0; i < 160; i++) {
-        values[i] = random(height);
-        states[i] = -1;  //for every states[i] is intialized -1 this can be assigned to 0 or 1 to change state to green or red;
-    }
+    // Get the container dimensions
+    let container = select('#canvas-container');
+    let cnv = createCanvas(container.width, container.height);
+    cnv.parent('canvas-container');
 
-    button = select('#bubblesort');    //selects the id=bubblesort from index.html
-    button.mousePressed(sortItBubble); //onclick  sortItBubble function is called again which calls bubblesort from algo.js
+    slider = createSlider(3, 100, 5); // minValue 3, maxValue 100, initial 5
+    slider.parent('speed-slider-container');
+    slider.style('width', '150px');
 
-    button1 = select("#quicksort")                  
+    initializeValues();
+
+    button = select('#bubblesort');
+    button.mousePressed(sortItBubble);
+
+    button1 = select("#quicksort");
     button1.mousePressed(sortItQuick);
 
-    button2 = select('#selectionsort')
+    button2 = select('#selectionsort');
     button2.mousePressed(sortItSelect);
 
     button3 = select('#mergesort');
     button3.mousePressed(sortItMerge);
+}
 
+function windowResized() {
+    let container = select('#canvas-container');
+    resizeCanvas(container.width, container.height);
+    initializeValues();
+}
 
-
-
-
-    // bubbleSort(values,values.length-1);
-    // values=sort(values)
+function initializeValues() {
+    // Recalculate number of bars based on width
+    values = new Array(floor(width / w));
+    states = new Array(values.length);
+    for (let i = 0; i < values.length; i++) {
+        values[i] = random(height);
+        states[i] = -1;
+    }
 }
 
 
